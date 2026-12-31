@@ -106,19 +106,19 @@ if (S.cv) { $("cv").href = S.cv; $("cv").hidden = false; }
 if (S.photo) { const i = el("img"); i.src = S.photo; i.alt = S.name; $("chip").append(i); }
 else $("chip").append(el("span", S.initials));
 
-S.stats.forEach(([n, t]) => $("stats").append(card(el("b", n), el("span", t))));
+S.numbers.forEach(({number: n, label: t}) => $("stats").append(card(el("b", n), el("span", t))));
 S.about.forEach(t => $("aboutText").append(el("p", t)));
 $("aboutText").style.display = "grid"; $("aboutText").style.gap = "12px";
-S.expertise.forEach(([h, p]) => $("exp").append(card(el("h3", h), el("p", p))));
-S.experience.forEach(([d, t, o, p]) => {
+S.expertise.forEach(({title: h, description: p}) => $("exp").append(card(el("h3", h), el("p", p))));
+S.experience.forEach(({dates: d, role: t, place: o, description: p}) => {
   const c = card(el("div", d, "date"), el("h3", t), el("div", o, "meta"), el("p", p));
   c.classList.add("job"); $("jobs").append(c);
 });
-S.projects.forEach(([h, p]) => $("proj").append(card(el("h3", h), el("p", p))));
-S.education.forEach(([t, o, d]) => $("edu").append(card(el("h3", t), el("p", o), el("div", d, "date"))));
-S.certifications.forEach(([t, o, d]) => $("certs").append(card(el("h3", t), el("p", o), el("div", d, "date"))));
+S.projects.forEach(({name: h, description: p}) => $("proj").append(card(el("h3", h), el("p", p))));
+S.education.forEach(({degree: t, college: o, years: d}) => $("edu").append(card(el("h3", t), el("p", o), el("div", d, "date"))));
+S.certifications.forEach(({name: t, issuer: o, date: d}) => $("certs").append(card(el("h3", t), el("p", o), el("div", d, "date"))));
 S.development.forEach(t => $("dev").append(el("li", t)));
-S.recognition.forEach(([h, p]) => $("rec").append(card(el("h3", h), el("p", p))));
+S.recognition.forEach(({title: h, description: p}) => $("rec").append(card(el("h3", h), el("p", p))));
 
 const box = $("contactBox");
 box.append(el("p", "For training, assessment and professional collaboration, please get in touch."));
